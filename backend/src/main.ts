@@ -7,8 +7,8 @@ async function bootstrap() {
     instrument: ObserveInstrument,
   });
 
-  // Prefixes all routes with /api
-  app.setGlobalPrefix('api');
+  // Prefixes all routes with /api/v1
+  app.setGlobalPrefix('api/v1');
 
   //Validation decorators 
   app.useGlobalPipes(

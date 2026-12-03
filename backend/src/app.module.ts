@@ -6,6 +6,7 @@ import { UserModule } from './users/user.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PatrulleroModule } from './patrulleros/patrullero.module.js';
 import { GrupoModule } from './grupos/grupo.module.js';
+import { CicloLectivoModule } from './ciclo-lectivo/ciclo-lectivo.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -23,6 +24,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PrismaModule,
     PatrulleroModule,
     GrupoModule,
+    CicloLectivoModule,
   ],
   controllers: [AppController],
   providers: [AppService],

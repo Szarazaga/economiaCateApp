@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'8b3a7981ee6f4aaf40687c2d2e4c9747111fed33846d29dad0739c56b0ae8e3f'>;
+  StorageHashBase<'c6b623eddce8c25489bb56220462f7dd9b6b302a0dcc8115a5b5bc650ca3c630'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -323,25 +323,27 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_Anio = {
-    id: FieldOutputTypes['public']['Anio']['id'];
-    numero: FieldOutputTypes['public']['Anio']['numero'];
+  export type public_CicloLectivo = {
+    anio: FieldOutputTypes['public']['CicloLectivo']['anio'];
+    fechaFin: FieldOutputTypes['public']['CicloLectivo']['fechaFin'];
+    fechaInicio: FieldOutputTypes['public']['CicloLectivo']['fechaInicio'];
+    id: FieldOutputTypes['public']['CicloLectivo']['id'];
     cuotas: public_Cuota[];
     readonly [RelationKeys]?: 'cuotas';
   };
   export type public_Cuota = {
-    anioId: FieldOutputTypes['public']['Cuota']['anioId'];
+    cicloLectivoId: FieldOutputTypes['public']['Cuota']['cicloLectivoId'];
+    id: FieldOutputTypes['public']['Cuota']['id'];
     mes: FieldOutputTypes['public']['Cuota']['mes'];
     montoConHermanos: FieldOutputTypes['public']['Cuota']['montoConHermanos'];
     montoSinHermanos: FieldOutputTypes['public']['Cuota']['montoSinHermanos'];
-    anio: public_Anio;
-    detalleDePagos: public_DetalleDePago[];
-    readonly [RelationKeys]?: 'anio' | 'detalleDePagos';
+    cicloLectivo: public_CicloLectivo;
+    detallesDePago: public_DetalleDePago[];
+    readonly [RelationKeys]?: 'cicloLectivo' | 'detallesDePago';
   };
   export type public_DetalleDePago = {
-    cuotaAnio: FieldOutputTypes['public']['DetalleDePago']['cuotaAnio'];
-    cuotaMes: FieldOutputTypes['public']['DetalleDePago']['cuotaMes'];
-    detalleId: FieldOutputTypes['public']['DetalleDePago']['detalleId'];
+    cuotaId: FieldOutputTypes['public']['DetalleDePago']['cuotaId'];
+    id: FieldOutputTypes['public']['DetalleDePago']['id'];
     montoAbonado: FieldOutputTypes['public']['DetalleDePago']['montoAbonado'];
     pagoId: FieldOutputTypes['public']['DetalleDePago']['pagoId'];
     cuota: public_Cuota;
@@ -384,7 +386,7 @@ export namespace Models {
 
 export declare const models: {
   public: {
-    Anio: Models.public_Anio;
+    CicloLectivo: Models.public_CicloLectivo;
     Cuota: Models.public_Cuota;
     DetalleDePago: Models.public_DetalleDePago;
     Grupo: Models.public_Grupo;
@@ -412,7 +414,7 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Anio: {
+            readonly CicloLectivo: {
               columns: {
                 readonly anio: {
                   readonly dataType: 'pg/int4';
@@ -420,24 +422,52 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly numero: {
+                readonly fechaFin: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly fechaInicio: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['anio']; readonly name: 'Anio_pkey' };
-              uniques: readonly [];
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['anio'] }];
               indexes: readonly [];
               foreignKeys: readonly [];
             };
             readonly Cuota: {
               columns: {
+                readonly cicloLectivoId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
                   readonly many: false;
                 };
                 readonly mes: {
@@ -447,52 +477,54 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly montoConHermanos: {
-                  readonly dataType: 'pg/float8';
-                  readonly codecId: 'pg/float8@1';
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
                   readonly nullable: false;
+                  readonly typeParams: { readonly precision: 10; readonly scale: 2 };
                   readonly many: false;
                 };
                 readonly montoSinHermanos: {
-                  readonly dataType: 'pg/float8';
-                  readonly codecId: 'pg/float8@1';
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
                   readonly nullable: false;
+                  readonly typeParams: { readonly precision: 10; readonly scale: 2 };
                   readonly many: false;
                 };
               };
-              primaryKey: { readonly columns: readonly ['mes', 'id']; readonly name: 'Cuota_pkey' };
-              uniques: readonly [];
-              indexes: readonly [];
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['cicloLectivoId', 'mes'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'Cuota_cicloLectivoId_idx_c9027949';
+                  readonly prefix: 'Cuota_cicloLectivoId_idx';
+                  readonly columns: readonly ['cicloLectivoId'];
+                  readonly unique: false;
+                },
+              ];
               foreignKeys: readonly [
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'Cuota';
-                    readonly columns: readonly ['id'];
+                    readonly columns: readonly ['cicloLectivoId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Anio';
-                    readonly columns: readonly ['anio'];
+                    readonly tableName: 'CicloLectivo';
+                    readonly columns: readonly ['id'];
                   };
-                  readonly name: 'Cuota_añoId_fkey';
                 },
               ];
             };
             readonly DetalleDePago: {
               columns: {
-                readonly cuotaAnio: {
+                readonly cuotaId: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly cuotaMes: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly detalleId: {
+                readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
@@ -503,9 +535,10 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly montoAbonado: {
-                  readonly dataType: 'pg/float8';
-                  readonly codecId: 'pg/float8@1';
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
                   readonly nullable: false;
+                  readonly typeParams: { readonly precision: 10; readonly scale: 2 };
                   readonly many: false;
                 };
                 readonly pagoId: {
@@ -515,26 +548,23 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
               };
-              primaryKey: {
-                readonly columns: readonly ['detalleId'];
-                readonly name: 'DetalleDePago_pkey';
-              };
+              primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [];
-              indexes: readonly [];
-              foreignKeys: readonly [
+              indexes: readonly [
                 {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'DetalleDePago';
-                    readonly columns: readonly ['cuotaMes', 'cuotaAnio'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Cuota';
-                    readonly columns: readonly ['mes', 'id'];
-                  };
-                  readonly name: 'DetalleDePago_cuotaMes_cuotaAño_fkey';
+                  readonly name: 'DetalleDePago_cuotaId_idx_6ad29cb4';
+                  readonly prefix: 'DetalleDePago_cuotaId_idx';
+                  readonly columns: readonly ['cuotaId'];
+                  readonly unique: false;
                 },
+                {
+                  readonly name: 'DetalleDePago_pagoId_idx_4fe0f5a7';
+                  readonly prefix: 'DetalleDePago_pagoId_idx';
+                  readonly columns: readonly ['pagoId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
@@ -546,7 +576,18 @@ type ContractBase = Omit<
                     readonly tableName: 'Pago';
                     readonly columns: readonly ['id'];
                   };
-                  readonly name: 'DetalleDePago_pagoId_fkey';
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'DetalleDePago';
+                    readonly columns: readonly ['cuotaId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Cuota';
+                    readonly columns: readonly ['id'];
+                  };
                 },
               ];
             };
@@ -601,9 +642,10 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly montoTotal: {
-                  readonly dataType: 'pg/float8';
-                  readonly codecId: 'pg/float8@1';
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
                   readonly nullable: false;
+                  readonly typeParams: { readonly precision: 10; readonly scale: 2 };
                   readonly many: false;
                 };
                 readonly patrulleroId: {
@@ -752,7 +794,10 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Anio: { readonly namespace: 'public' & NamespaceId; readonly model: 'Anio' };
+    readonly CicloLectivo: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'CicloLectivo';
+    };
     readonly Cuota: { readonly namespace: 'public' & NamespaceId; readonly model: 'Cuota' };
     readonly DetalleDePago: {
       readonly namespace: 'public' & NamespaceId;
@@ -770,13 +815,29 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Anio: {
+          readonly CicloLectivo: {
             readonly fields: {
-              readonly id: {
+              readonly anio: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly numero: {
+              readonly fechaFin: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly fechaInicio: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
@@ -790,22 +851,28 @@ type ContractBase = Omit<
                 readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['anioId'];
+                  readonly targetFields: readonly ['cicloLectivoId'];
                 };
               };
             };
             readonly storage: {
-              readonly table: 'Anio';
+              readonly table: 'CicloLectivo';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly id: { readonly column: 'anio' };
-                readonly numero: { readonly column: 'numero' };
+                readonly anio: { readonly column: 'anio' };
+                readonly fechaFin: { readonly column: 'fechaFin' };
+                readonly fechaInicio: { readonly column: 'fechaInicio' };
+                readonly id: { readonly column: 'id' };
               };
             };
           };
           readonly Cuota: {
             readonly fields: {
-              readonly anioId: {
+              readonly cicloLectivoId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
@@ -815,32 +882,43 @@ type ContractBase = Omit<
               };
               readonly montoConHermanos: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 10; readonly scale: 2 };
+                };
               };
               readonly montoSinHermanos: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 10; readonly scale: 2 };
+                };
               };
             };
             readonly relations: {
-              readonly anio: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Anio' };
+              readonly cicloLectivo: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'CicloLectivo';
+                };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['anioId'];
+                  readonly localFields: readonly ['cicloLectivoId'];
                   readonly targetFields: readonly ['id'];
                 };
               };
-              readonly detalleDePagos: {
+              readonly detallesDePago: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
                   readonly model: 'DetalleDePago';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
-                  readonly localFields: readonly ['mes', 'anioId'];
-                  readonly targetFields: readonly ['cuotaMes', 'cuotaAnio'];
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['cuotaId'];
                 };
               };
             };
@@ -848,7 +926,8 @@ type ContractBase = Omit<
               readonly table: 'Cuota';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly anioId: { readonly column: 'id' };
+                readonly cicloLectivoId: { readonly column: 'cicloLectivoId' };
+                readonly id: { readonly column: 'id' };
                 readonly mes: { readonly column: 'mes' };
                 readonly montoConHermanos: { readonly column: 'montoConHermanos' };
                 readonly montoSinHermanos: { readonly column: 'montoSinHermanos' };
@@ -857,21 +936,21 @@ type ContractBase = Omit<
           };
           readonly DetalleDePago: {
             readonly fields: {
-              readonly cuotaAnio: {
+              readonly cuotaId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly cuotaMes: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly detalleId: {
+              readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly montoAbonado: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 10; readonly scale: 2 };
+                };
               };
               readonly pagoId: {
                 readonly nullable: false;
@@ -887,8 +966,8 @@ type ContractBase = Omit<
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['cuotaMes', 'cuotaAnio'];
-                  readonly targetFields: readonly ['mes', 'anioId'];
+                  readonly localFields: readonly ['cuotaId'];
+                  readonly targetFields: readonly ['id'];
                 };
               };
               readonly pago: {
@@ -905,9 +984,8 @@ type ContractBase = Omit<
               readonly table: 'DetalleDePago';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly cuotaAnio: { readonly column: 'cuotaAnio' };
-                readonly cuotaMes: { readonly column: 'cuotaMes' };
-                readonly detalleId: { readonly column: 'detalleId' };
+                readonly cuotaId: { readonly column: 'cuotaId' };
+                readonly id: { readonly column: 'id' };
                 readonly montoAbonado: { readonly column: 'montoAbonado' };
                 readonly pagoId: { readonly column: 'pagoId' };
               };
@@ -962,7 +1040,11 @@ type ContractBase = Omit<
               };
               readonly montoTotal: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 10; readonly scale: 2 };
+                };
               };
               readonly patrulleroId: {
                 readonly nullable: false;

@@ -16,7 +16,11 @@ export class GrupoService {
         throw new ConflictException(`Ya existe un grupo con el nombre '${dto.nombre}'`);
         };
 
-        return this.prisma.db.orm.public.Grupo.create(dto);
+        const data = await this.prisma.db.orm.public.Grupo.create(dto);
+        return {
+            message: 'Grupo creado exitosamente',
+            data
+        }
     
     };
 
@@ -44,6 +48,20 @@ export class GrupoService {
         return grupo;
     };
 
+    // find its patrulleros
+    async findPatrullerosByGrupoId(grupoId: number){
+        const data = await this.prisma.db.orm.public.Patrullero.where({ grupoId: grupoId}).all();
+
+        if (!data){
+            throw new NotFoundException(`No se encontraron patrulleros pertenecientes al grupo de id: '${grupoId}'`);
+        };
+        
+        return {
+            message: `Patrulleros pertenecientes al grupo con id '${grupoId}'`,
+            data
+        }
+    };
+
     // update
     async update(id: number, dto: UpdateGrupoDTO){
 
@@ -56,7 +74,7 @@ export class GrupoService {
         this.prisma.db.orm.public.Grupo.where({id}).update(dto);
 
         return {
-            message: 'Grupo actualizado con éxito',
+            message: 'Grupo actualizado exitosamente',
         };
     };
 };

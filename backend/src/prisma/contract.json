@@ -4,8 +4,8 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
-    "Anio": {
-      "model": "Anio",
+    "CicloLectivo": {
+      "model": "CicloLectivo",
       "namespace": "public"
     },
     "Cuota": {
@@ -37,16 +37,36 @@
     "namespaces": {
       "public": {
         "models": {
-          "Anio": {
+          "CicloLectivo": {
             "fields": {
-              "id": {
+              "anio": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "numero": {
+              "fechaFin": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "fechaInicio": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -62,7 +82,7 @@
                     "id"
                   ],
                   "targetFields": [
-                    "anioId"
+                    "cicloLectivoId"
                   ]
                 },
                 "to": {
@@ -73,20 +93,33 @@
             },
             "storage": {
               "fields": {
-                "id": {
+                "anio": {
                   "column": "anio"
                 },
-                "numero": {
-                  "column": "numero"
+                "fechaFin": {
+                  "column": "fechaFin"
+                },
+                "fechaInicio": {
+                  "column": "fechaInicio"
+                },
+                "id": {
+                  "column": "id"
                 }
               },
               "namespaceId": "public",
-              "table": "Anio"
+              "table": "CicloLectivo"
             }
           },
           "Cuota": {
             "fields": {
-              "anioId": {
+              "cicloLectivoId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -103,45 +136,51 @@
               "montoConHermanos": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/float8@1",
-                  "kind": "scalar"
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
                 }
               },
               "montoSinHermanos": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/float8@1",
-                  "kind": "scalar"
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
                 }
               }
             },
             "relations": {
-              "anio": {
+              "cicloLectivo": {
                 "cardinality": "N:1",
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "anioId"
+                    "cicloLectivoId"
                   ],
                   "targetFields": [
                     "id"
                   ]
                 },
                 "to": {
-                  "model": "Anio",
+                  "model": "CicloLectivo",
                   "namespace": "public"
                 }
               },
-              "detalleDePagos": {
+              "detallesDePago": {
                 "cardinality": "1:N",
                 "on": {
                   "localFields": [
-                    "mes",
-                    "anioId"
+                    "id"
                   ],
                   "targetFields": [
-                    "cuotaMes",
-                    "cuotaAnio"
+                    "cuotaId"
                   ]
                 },
                 "to": {
@@ -152,7 +191,10 @@
             },
             "storage": {
               "fields": {
-                "anioId": {
+                "cicloLectivoId": {
+                  "column": "cicloLectivoId"
+                },
+                "id": {
                   "column": "id"
                 },
                 "mes": {
@@ -171,21 +213,14 @@
           },
           "DetalleDePago": {
             "fields": {
-              "cuotaAnio": {
+              "cuotaId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
-              "cuotaMes": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "detalleId": {
+              "id": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -195,8 +230,12 @@
               "montoAbonado": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/float8@1",
-                  "kind": "scalar"
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
                 }
               },
               "pagoId": {
@@ -213,12 +252,10 @@
                 "nullable": false,
                 "on": {
                   "localFields": [
-                    "cuotaMes",
-                    "cuotaAnio"
+                    "cuotaId"
                   ],
                   "targetFields": [
-                    "mes",
-                    "anioId"
+                    "id"
                   ]
                 },
                 "to": {
@@ -245,14 +282,11 @@
             },
             "storage": {
               "fields": {
-                "cuotaAnio": {
-                  "column": "cuotaAnio"
+                "cuotaId": {
+                  "column": "cuotaId"
                 },
-                "cuotaMes": {
-                  "column": "cuotaMes"
-                },
-                "detalleId": {
-                  "column": "detalleId"
+                "id": {
+                  "column": "id"
                 },
                 "montoAbonado": {
                   "column": "montoAbonado"
@@ -334,8 +368,12 @@
               "montoTotal": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/float8@1",
-                  "kind": "scalar"
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
                 }
               },
               "patrulleroId": {
@@ -564,16 +602,36 @@
             }
           },
           "table": {
-            "Anio": {
+            "CicloLectivo": {
               "columns": {
                 "anio": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
                 },
-                "numero": {
+                "fechaFin": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "fechaInicio": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
                   "nullable": false
                 }
               },
@@ -581,17 +639,31 @@
               "indexes": [],
               "primaryKey": {
                 "columns": [
-                  "anio"
-                ],
-                "name": "Anio_pkey"
+                  "id"
+                ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "anio"
+                  ]
+                }
+              ]
             },
             "Cuota": {
               "columns": {
+                "cicloLectivoId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
                 "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
                   "nullable": false
                 },
                 "mes": {
@@ -600,60 +672,77 @@
                   "nullable": false
                 },
                 "montoConHermanos": {
-                  "codecId": "pg/float8@1",
-                  "dataType": "pg/float8",
-                  "nullable": false
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
                 },
                 "montoSinHermanos": {
-                  "codecId": "pg/float8@1",
-                  "dataType": "pg/float8",
-                  "nullable": false
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
                 }
               },
               "foreignKeys": [
                 {
-                  "name": "Cuota_añoId_fkey",
-                  "onDelete": "cascade",
-                  "onUpdate": "cascade",
+                  "index": {
+                    "name": "Cuota_cicloLectivoId_idx_c9027949"
+                  },
                   "source": {
                     "columns": [
-                      "id"
+                      "cicloLectivoId"
                     ],
                     "namespaceId": "public",
                     "tableName": "Cuota"
                   },
                   "target": {
                     "columns": [
-                      "anio"
+                      "id"
                     ],
                     "namespaceId": "public",
-                    "tableName": "Anio"
+                    "tableName": "CicloLectivo"
                   }
                 }
               ],
-              "indexes": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "cicloLectivoId"
+                  ],
+                  "name": "Cuota_cicloLectivoId_idx_c9027949",
+                  "prefix": "Cuota_cicloLectivoId_idx",
+                  "unique": false
+                }
+              ],
               "primaryKey": {
                 "columns": [
-                  "mes",
                   "id"
-                ],
-                "name": "Cuota_pkey"
+                ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "cicloLectivoId",
+                    "mes"
+                  ]
+                }
+              ]
             },
             "DetalleDePago": {
               "columns": {
-                "cuotaAnio": {
+                "cuotaId": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
                 },
-                "cuotaMes": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
-                "detalleId": {
+                "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "default": {
@@ -663,9 +752,13 @@
                   "nullable": false
                 },
                 "montoAbonado": {
-                  "codecId": "pg/float8@1",
-                  "dataType": "pg/float8",
-                  "nullable": false
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
                 },
                 "pagoId": {
                   "codecId": "pg/int4@1",
@@ -675,30 +768,10 @@
               },
               "foreignKeys": [
                 {
-                  "name": "DetalleDePago_cuotaMes_cuotaAño_fkey",
-                  "onDelete": "cascade",
-                  "onUpdate": "cascade",
-                  "source": {
-                    "columns": [
-                      "cuotaMes",
-                      "cuotaAnio"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "DetalleDePago"
+                  "index": {
+                    "name": "DetalleDePago_pagoId_idx_4fe0f5a7"
                   },
-                  "target": {
-                    "columns": [
-                      "mes",
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "Cuota"
-                  }
-                },
-                {
-                  "name": "DetalleDePago_pagoId_fkey",
                   "onDelete": "cascade",
-                  "onUpdate": "cascade",
                   "source": {
                     "columns": [
                       "pagoId"
@@ -713,14 +786,49 @@
                     "namespaceId": "public",
                     "tableName": "Pago"
                   }
+                },
+                {
+                  "index": {
+                    "name": "DetalleDePago_cuotaId_idx_6ad29cb4"
+                  },
+                  "source": {
+                    "columns": [
+                      "cuotaId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "DetalleDePago"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Cuota"
+                  }
                 }
               ],
-              "indexes": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "cuotaId"
+                  ],
+                  "name": "DetalleDePago_cuotaId_idx_6ad29cb4",
+                  "prefix": "DetalleDePago_cuotaId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "pagoId"
+                  ],
+                  "name": "DetalleDePago_pagoId_idx_4fe0f5a7",
+                  "prefix": "DetalleDePago_pagoId_idx",
+                  "unique": false
+                }
+              ],
               "primaryKey": {
                 "columns": [
-                  "detalleId"
-                ],
-                "name": "DetalleDePago_pkey"
+                  "id"
+                ]
               },
               "uniques": []
             },
@@ -783,9 +891,13 @@
                   "nullable": false
                 },
                 "montoTotal": {
-                  "codecId": "pg/float8@1",
-                  "dataType": "pg/float8",
-                  "nullable": false
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 10,
+                    "scale": 2
+                  }
                 },
                 "patrulleroId": {
                   "codecId": "pg/int4@1",
@@ -958,7 +1070,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "8b3a7981ee6f4aaf40687c2d2e4c9747111fed33846d29dad0739c56b0ae8e3f"
+    "storageHash": "c6b623eddce8c25489bb56220462f7dd9b6b302a0dcc8115a5b5bc650ca3c630"
   },
   "capabilities": {
     "postgres": {

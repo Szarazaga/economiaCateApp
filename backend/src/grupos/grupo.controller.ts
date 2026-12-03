@@ -25,6 +25,12 @@ export class GrupoController {
     return this.grupoService.findByID(id)
   };
 
+   // GET api/v1/grupo/:id/patrulleros
+  @Get(':id/patrulleros')
+  getByGroup(@Param('id', ParseIntPipe) grupoId: number){
+    return this.grupoService.findPatrullerosByGrupoId(grupoId);
+  }; 
+
   @Patch(':id')
   updateGrupo(@Param('id', ParseIntPipe) id: number, @Body() updateGrupoDTO: UpdateGrupoDTO ){
     return this.grupoService.update(id, updateGrupoDTO)

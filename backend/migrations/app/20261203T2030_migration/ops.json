@@ -1,0 +1,233 @@
+[
+  {
+    "id": "dropConstraint.CicloLectivo.CicloLectivo_numero_key",
+    "label": "Drop constraint \"CicloLectivo_numero_key\" on \"CicloLectivo\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "CicloLectivo_numero_key",
+        "table": "CicloLectivo"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"CicloLectivo_numero_key\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "CicloLectivo_numero_key",
+          "public",
+          "\"public\".\"CicloLectivo\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"CicloLectivo_numero_key\" on \"CicloLectivo\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"CicloLectivo_numero_key\"",
+        "sql": "ALTER TABLE \"public\".\"CicloLectivo\" DROP CONSTRAINT \"CicloLectivo_numero_key\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"CicloLectivo_numero_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "CicloLectivo_numero_key",
+          "public",
+          "\"public\".\"CicloLectivo\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"CicloLectivo_numero_key\" on \"CicloLectivo\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.CicloLectivo.numero",
+    "label": "Drop column \"numero\" from \"CicloLectivo\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "numero",
+        "table": "CicloLectivo"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"numero\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "CicloLectivo",
+          "numero"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"numero\" on \"CicloLectivo\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"numero\"",
+        "sql": "ALTER TABLE \"public\".\"CicloLectivo\" DROP COLUMN \"numero\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"numero\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "CicloLectivo",
+          "numero"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"numero\" on \"CicloLectivo\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.CicloLectivo.anio",
+    "label": "Add column anio to CicloLectivo",
+    "summary": "Adds column anio to table CicloLectivo",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "anio",
+        "table": "CicloLectivo"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"anio\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "CicloLectivo",
+          "anio"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"anio\" on \"CicloLectivo\""
+        }
+      },
+      {
+        "description": "ensure table \"CicloLectivo\" is empty before adding NOT NULL column without default",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"CicloLectivo\" LIMIT 1) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "CicloLectivo",
+            "column": "anio",
+            "reason": "newField"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"anio\"",
+        "sql": "ALTER TABLE \"public\".\"CicloLectivo\" ADD COLUMN \"anio\" int4 NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"anio\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "CicloLectivo",
+          "anio"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"anio\" on \"CicloLectivo\""
+        }
+      },
+      {
+        "description": "verify column \"anio\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "CicloLectivo",
+          "anio",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"anio\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "CicloLectivo",
+          "anio",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.CicloLectivo.CicloLectivo_anio_key",
+    "label": "Add unique constraint on \"CicloLectivo\" (anio)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "CicloLectivo_anio_key",
+        "table": "CicloLectivo"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"CicloLectivo_anio_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "CicloLectivo_anio_key",
+          "public",
+          "\"public\".\"CicloLectivo\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"CicloLectivo_anio_key\" on \"CicloLectivo\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"CicloLectivo_anio_key\"",
+        "sql": "ALTER TABLE \"public\".\"CicloLectivo\" ADD CONSTRAINT \"CicloLectivo_anio_key\" UNIQUE (\"anio\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"CicloLectivo_anio_key\" exists on (anio)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "CicloLectivo_anio_key",
+          "public",
+          "\"public\".\"CicloLectivo\"",
+          "u",
+          "[\"anio\"]"
+        ]
+      }
+    ]
+  }
+]

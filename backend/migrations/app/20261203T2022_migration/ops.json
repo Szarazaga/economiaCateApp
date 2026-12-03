@@ -1,0 +1,1518 @@
+[
+  {
+    "id": "renameColumn.Anio.anio",
+    "label": "Rename column \"Anio\".\"anio\" to \"id\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "id",
+        "table": "Anio"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"anio\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "anio"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"anio\" on \"Anio\""
+        }
+      },
+      {
+        "description": "ensure column \"id\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"id\" on \"Anio\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"anio\" to \"id\"",
+        "sql": "ALTER TABLE \"public\".\"Anio\" RENAME COLUMN \"anio\" TO \"id\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"Anio\""
+        }
+      },
+      {
+        "description": "verify column \"anio\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "anio"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"anio\" on \"Anio\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "renameColumn.Cuota.id",
+    "label": "Rename column \"Cuota\".\"id\" to \"anioId\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "anioId",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"Cuota\""
+        }
+      },
+      {
+        "description": "ensure column \"anioId\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "anioId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"anioId\" on \"Cuota\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"id\" to \"anioId\"",
+        "sql": "ALTER TABLE \"public\".\"Cuota\" RENAME COLUMN \"id\" TO \"anioId\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"anioId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "anioId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"anioId\" on \"Cuota\""
+        }
+      },
+      {
+        "description": "verify column \"id\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"id\" on \"Cuota\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.public.Cuota.Cuota_añoId_fkey.rename",
+    "label": "Rename foreign key \"Cuota_añoId_fkey\" to \"Cuota_anioId_fkey\" on \"Cuota\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Cuota_anioId_fkey",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Cuota_añoId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Cuota_añoId_fkey",
+          "public",
+          "\"public\".\"Cuota\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Cuota_añoId_fkey\" on \"Cuota\""
+        }
+      },
+      {
+        "description": "ensure constraint \"Cuota_anioId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Cuota_anioId_fkey",
+          "public",
+          "\"public\".\"Cuota\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Cuota_anioId_fkey\" on \"Cuota\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename foreign key \"Cuota_añoId_fkey\" to \"Cuota_anioId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Cuota\" RENAME CONSTRAINT \"Cuota_añoId_fkey\" TO \"Cuota_anioId_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Cuota_anioId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Cuota_anioId_fkey",
+          "public",
+          "\"public\".\"Cuota\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Cuota_anioId_fkey\" on \"Cuota\""
+        }
+      },
+      {
+        "description": "verify constraint \"Cuota_añoId_fkey\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Cuota_añoId_fkey",
+          "public",
+          "\"public\".\"Cuota\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Cuota_añoId_fkey\" on \"Cuota\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropConstraint.DetalleDePago.DetalleDePago_cuotaMes_cuotaAño_fkey",
+    "label": "Drop constraint \"DetalleDePago_cuotaMes_cuotaAño_fkey\" on \"DetalleDePago\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "DetalleDePago_cuotaMes_cuotaAño_fkey",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"DetalleDePago_cuotaMes_cuotaAño_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DetalleDePago_cuotaMes_cuotaAño_fkey",
+          "public",
+          "\"public\".\"DetalleDePago\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"DetalleDePago_cuotaMes_cuotaAño_fkey\" on \"DetalleDePago\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"DetalleDePago_cuotaMes_cuotaAño_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\" DROP CONSTRAINT \"DetalleDePago_cuotaMes_cuotaAño_fkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"DetalleDePago_cuotaMes_cuotaAño_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DetalleDePago_cuotaMes_cuotaAño_fkey",
+          "public",
+          "\"public\".\"DetalleDePago\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"DetalleDePago_cuotaMes_cuotaAño_fkey\" on \"DetalleDePago\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropConstraint.Cuota.Cuota_pkey",
+    "label": "Drop constraint \"Cuota_pkey\" on \"Cuota\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "primaryKey",
+        "name": "Cuota_pkey",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Cuota_pkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Cuota_pkey",
+          "public",
+          "\"public\".\"Cuota\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Cuota_pkey\" on \"Cuota\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"Cuota_pkey\"",
+        "sql": "ALTER TABLE \"public\".\"Cuota\" DROP CONSTRAINT \"Cuota_pkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Cuota_pkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Cuota_pkey",
+          "public",
+          "\"public\".\"Cuota\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Cuota_pkey\" on \"Cuota\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropConstraint.DetalleDePago.DetalleDePago_pkey",
+    "label": "Drop constraint \"DetalleDePago_pkey\" on \"DetalleDePago\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "primaryKey",
+        "name": "DetalleDePago_pkey",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"DetalleDePago_pkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DetalleDePago_pkey",
+          "public",
+          "\"public\".\"DetalleDePago\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"DetalleDePago_pkey\" on \"DetalleDePago\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop constraint \"DetalleDePago_pkey\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\" DROP CONSTRAINT \"DetalleDePago_pkey\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"DetalleDePago_pkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DetalleDePago_pkey",
+          "public",
+          "\"public\".\"DetalleDePago\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"DetalleDePago_pkey\" on \"DetalleDePago\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.DetalleDePago.detalleId",
+    "label": "Drop column \"detalleId\" from \"DetalleDePago\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "detalleId",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"detalleId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "detalleId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"detalleId\" on \"DetalleDePago\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"detalleId\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\" DROP COLUMN \"detalleId\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"detalleId\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "detalleId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"detalleId\" on \"DetalleDePago\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.DetalleDePago.cuotaAnio",
+    "label": "Drop column \"cuotaAnio\" from \"DetalleDePago\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "cuotaAnio",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"cuotaAnio\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "cuotaAnio"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"cuotaAnio\" on \"DetalleDePago\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"cuotaAnio\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\" DROP COLUMN \"cuotaAnio\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"cuotaAnio\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "cuotaAnio"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"cuotaAnio\" on \"DetalleDePago\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.DetalleDePago.cuotaMes",
+    "label": "Drop column \"cuotaMes\" from \"DetalleDePago\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "cuotaMes",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"cuotaMes\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "cuotaMes"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"cuotaMes\" on \"DetalleDePago\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"cuotaMes\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\" DROP COLUMN \"cuotaMes\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"cuotaMes\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "cuotaMes"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"cuotaMes\" on \"DetalleDePago\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.Cuota.id",
+    "label": "Add column \"id\" to \"Cuota\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "id",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"id\" on \"Cuota\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"id\"",
+        "sql": "ALTER TABLE \"public\".\"Cuota\" ADD COLUMN \"id\" SERIAL NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"Cuota\""
+        }
+      },
+      {
+        "description": "verify column \"id\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "id",
+          "integer"
+        ]
+      },
+      {
+        "description": "verify column \"id\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "id",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"id\" takes its default from an attached sequence",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attrdef\" AS \"d\" INNER JOIN \"pg_attribute\" AS \"a\" ON (\"a\".\"attrelid\" = \"d\".\"adrelid\" AND \"a\".\"attnum\" = \"d\".\"adnum\") INNER JOIN \"pg_depend\" AS \"dep\" ON \"dep\".\"objid\" = \"d\".\"oid\" WHERE (\"d\".\"adrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"dep\".\"classid\" = 'pg_attrdef'::regclass AND \"dep\".\"refclassid\" = 'pg_class'::regclass AND \"dep\".\"refobjid\" = pg_get_serial_sequence($3, $4)::regclass)) AS \"result\"",
+        "params": [
+          "\"public\".\"Cuota\"",
+          "id",
+          "\"public\".\"Cuota\"",
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.DetalleDePago.id",
+    "label": "Add column \"id\" to \"DetalleDePago\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "id",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "id"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"id\" on \"DetalleDePago\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"id\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\" ADD COLUMN \"id\" SERIAL NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"DetalleDePago\""
+        }
+      },
+      {
+        "description": "verify column \"id\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "id",
+          "integer"
+        ]
+      },
+      {
+        "description": "verify column \"id\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "id",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"id\" takes its default from an attached sequence",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attrdef\" AS \"d\" INNER JOIN \"pg_attribute\" AS \"a\" ON (\"a\".\"attrelid\" = \"d\".\"adrelid\" AND \"a\".\"attnum\" = \"d\".\"adnum\") INNER JOIN \"pg_depend\" AS \"dep\" ON \"dep\".\"objid\" = \"d\".\"oid\" WHERE (\"d\".\"adrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"dep\".\"classid\" = 'pg_attrdef'::regclass AND \"dep\".\"refclassid\" = 'pg_class'::regclass AND \"dep\".\"refobjid\" = pg_get_serial_sequence($3, $4)::regclass)) AS \"result\"",
+        "params": [
+          "\"public\".\"DetalleDePago\"",
+          "id",
+          "\"public\".\"DetalleDePago\"",
+          "id"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "setDefault.Anio.id",
+    "label": "Set default on \"Anio\".\"id\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "id",
+        "table": "Anio"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"Anio\""
+        }
+      },
+      {
+        "description": "ensure column \"id\" owns a sequence or no relation is named \"public\".\"Anio_id_seq\" (rename that relation, or write this migration with migration new)",
+        "sql": "SELECT ((pg_get_serial_sequence($1, $2)::regclass) IS NOT NULL OR (to_regclass($3)) IS NULL) AS \"result\"",
+        "params": [
+          "\"public\".\"Anio\"",
+          "id",
+          "\"public\".\"Anio_id_seq\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create sequence \"Anio_id_seq\" owned by \"id\" unless the column owns one",
+        "sql": "DO $prisma$ BEGIN IF pg_get_serial_sequence('\"public\".\"Anio\"', 'id')::regclass IS NULL THEN CREATE SEQUENCE \"public\".\"Anio_id_seq\" AS integer; ALTER SEQUENCE \"public\".\"Anio_id_seq\" OWNED BY \"public\".\"Anio\".\"id\"; END IF; END $prisma$"
+      },
+      {
+        "description": "change the sequence column \"id\" owns to integer",
+        "sql": "DO $prisma$ BEGIN EXECUTE format('ALTER SEQUENCE %s AS integer', pg_get_serial_sequence('\"public\".\"Anio\"', 'id')::regclass); END $prisma$"
+      },
+      {
+        "description": "set default on \"id\" to the sequence it owns",
+        "sql": "DO $prisma$ BEGIN EXECUTE format('ALTER TABLE %s ALTER COLUMN %I SET DEFAULT nextval(%L::regclass)', '\"public\".\"Anio\"', 'id', pg_get_serial_sequence('\"public\".\"Anio\"', 'id')::regclass::text); END $prisma$"
+      },
+      {
+        "description": "start the sequence column \"id\" owns past the largest \"id\"",
+        "sql": "SELECT setval(pg_get_serial_sequence('\"public\".\"Anio\"', 'id')::regclass, GREATEST(COALESCE(MAX(\"id\"), 0), 0) + 1, false) FROM \"public\".\"Anio\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"id\" takes its default from an attached sequence",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attrdef\" AS \"d\" INNER JOIN \"pg_attribute\" AS \"a\" ON (\"a\".\"attrelid\" = \"d\".\"adrelid\" AND \"a\".\"attnum\" = \"d\".\"adnum\") INNER JOIN \"pg_depend\" AS \"dep\" ON \"dep\".\"objid\" = \"d\".\"oid\" WHERE (\"d\".\"adrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"dep\".\"classid\" = 'pg_attrdef'::regclass AND \"dep\".\"refclassid\" = 'pg_class'::regclass AND \"dep\".\"refobjid\" = pg_get_serial_sequence($3, $4)::regclass)) AS \"result\"",
+        "params": [
+          "\"public\".\"Anio\"",
+          "id",
+          "\"public\".\"Anio\"",
+          "id"
+        ]
+      },
+      {
+        "description": "verify column \"id\" owns a sequence of type integer",
+        "sql": "SELECT ((pg_get_serial_sequence($1, $2)::regclass) IS NOT NULL AND EXISTS (SELECT 1 AS \"one\" FROM \"pg_sequence\" AS \"s\" WHERE (\"s\".\"seqrelid\" = pg_get_serial_sequence($1, $2)::regclass AND \"s\".\"seqtypid\" = to_regtype($3)))) AS \"result\"",
+        "params": [
+          "\"public\".\"Anio\"",
+          "id",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterType.Cuota.montoConHermanos",
+    "label": "Alter type of \"Cuota\".\"montoConHermanos\" to numeric(10,2)",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "montoConHermanos",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"montoConHermanos\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "montoConHermanos"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"montoConHermanos\" on \"Cuota\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"montoConHermanos\" to numeric(10,2)",
+        "sql": "ALTER TABLE \"public\".\"Cuota\" ALTER COLUMN \"montoConHermanos\" TYPE numeric(10,2) USING \"montoConHermanos\"::numeric(10,2)",
+        "meta": {
+          "convertedColumn": {
+            "table": "Cuota",
+            "column": "montoConHermanos",
+            "by": "cast"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"montoConHermanos\" has type \"numeric(10,2)\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "montoConHermanos",
+          "numeric(10,2)"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "alterType.Cuota.montoSinHermanos",
+    "label": "Alter type of \"Cuota\".\"montoSinHermanos\" to numeric(10,2)",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "montoSinHermanos",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"montoSinHermanos\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "montoSinHermanos"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"montoSinHermanos\" on \"Cuota\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"montoSinHermanos\" to numeric(10,2)",
+        "sql": "ALTER TABLE \"public\".\"Cuota\" ALTER COLUMN \"montoSinHermanos\" TYPE numeric(10,2) USING \"montoSinHermanos\"::numeric(10,2)",
+        "meta": {
+          "convertedColumn": {
+            "table": "Cuota",
+            "column": "montoSinHermanos",
+            "by": "cast"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"montoSinHermanos\" has type \"numeric(10,2)\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Cuota",
+          "montoSinHermanos",
+          "numeric(10,2)"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "column.Anio.fechaFin",
+    "label": "Add column fechaFin to Anio",
+    "summary": "Adds column fechaFin to table Anio",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Anio"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"fechaFin\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaFin"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"fechaFin\" on \"Anio\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"fechaFin\"",
+        "sql": "ALTER TABLE \"public\".\"Anio\" ADD COLUMN \"fechaFin\" timestamptz(3) DEFAULT ('epoch') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"fechaFin\"",
+        "sql": "ALTER TABLE \"public\".\"Anio\" ALTER COLUMN \"fechaFin\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"fechaFin\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaFin"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"fechaFin\" on \"Anio\""
+        }
+      },
+      {
+        "description": "verify column \"fechaFin\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaFin",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"fechaFin\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaFin"
+        ]
+      },
+      {
+        "description": "verify column \"fechaFin\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaFin",
+          "timestamp(3) with time zone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.Anio.fechaInicio",
+    "label": "Add column fechaInicio to Anio",
+    "summary": "Adds column fechaInicio to table Anio",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Anio"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"fechaInicio\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaInicio"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"fechaInicio\" on \"Anio\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"fechaInicio\"",
+        "sql": "ALTER TABLE \"public\".\"Anio\" ADD COLUMN \"fechaInicio\" timestamptz(3) DEFAULT ('epoch') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"fechaInicio\"",
+        "sql": "ALTER TABLE \"public\".\"Anio\" ALTER COLUMN \"fechaInicio\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"fechaInicio\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaInicio"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"fechaInicio\" on \"Anio\""
+        }
+      },
+      {
+        "description": "verify column \"fechaInicio\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaInicio",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"fechaInicio\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaInicio"
+        ]
+      },
+      {
+        "description": "verify column \"fechaInicio\" has type \"timestamp(3) with time zone\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Anio",
+          "fechaInicio",
+          "timestamp(3) with time zone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.DetalleDePago.cuotaId",
+    "label": "Add column cuotaId to DetalleDePago",
+    "summary": "Adds column cuotaId to table DetalleDePago",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "cuotaId",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"cuotaId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "cuotaId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"cuotaId\" on \"DetalleDePago\""
+        }
+      },
+      {
+        "description": "ensure table \"DetalleDePago\" is empty before adding NOT NULL column without default",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"public\".\"DetalleDePago\" LIMIT 1) AS \"result\"",
+        "params": [],
+        "meta": {
+          "requiredColumn": {
+            "table": "DetalleDePago",
+            "column": "cuotaId",
+            "reason": "newField"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"cuotaId\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\" ADD COLUMN \"cuotaId\" int4 NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"cuotaId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "cuotaId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"cuotaId\" on \"DetalleDePago\""
+        }
+      },
+      {
+        "description": "verify column \"cuotaId\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "cuotaId",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"cuotaId\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "DetalleDePago",
+          "cuotaId",
+          "integer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "primaryKey.Cuota.Cuota_pkey",
+    "label": "Add primary key on \"Cuota\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "primaryKey",
+        "name": "Cuota_pkey",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure primary key \"Cuota_pkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Cuota_pkey",
+          "public",
+          "\"public\".\"Cuota\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "primary key \"Cuota_pkey\" on \"Cuota\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add primary key \"Cuota_pkey\"",
+        "sql": "ALTER TABLE \"public\".\"Cuota\" ADD CONSTRAINT \"Cuota_pkey\" PRIMARY KEY (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify primary key \"Cuota_pkey\" exists on (id)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Cuota_pkey",
+          "public",
+          "\"public\".\"Cuota\"",
+          "p",
+          "[\"id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "primaryKey.DetalleDePago.DetalleDePago_pkey",
+    "label": "Add primary key on \"DetalleDePago\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "primaryKey",
+        "name": "DetalleDePago_pkey",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure primary key \"DetalleDePago_pkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DetalleDePago_pkey",
+          "public",
+          "\"public\".\"DetalleDePago\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "primary key \"DetalleDePago_pkey\" on \"DetalleDePago\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add primary key \"DetalleDePago_pkey\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\" ADD CONSTRAINT \"DetalleDePago_pkey\" PRIMARY KEY (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify primary key \"DetalleDePago_pkey\" exists on (id)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "DetalleDePago_pkey",
+          "public",
+          "\"public\".\"DetalleDePago\"",
+          "p",
+          "[\"id\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.Anio.Anio_numero_key",
+    "label": "Add unique constraint on \"Anio\" (numero)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Anio_numero_key",
+        "table": "Anio"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Anio_numero_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Anio_numero_key",
+          "public",
+          "\"public\".\"Anio\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Anio_numero_key\" on \"Anio\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Anio_numero_key\"",
+        "sql": "ALTER TABLE \"public\".\"Anio\" ADD CONSTRAINT \"Anio_numero_key\" UNIQUE (\"numero\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Anio_numero_key\" exists on (numero)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Anio_numero_key",
+          "public",
+          "\"public\".\"Anio\"",
+          "u",
+          "[\"numero\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.Cuota.Cuota_anioId_mes_key",
+    "label": "Add unique constraint on \"Cuota\" (anioId, mes)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "Cuota_anioId_mes_key",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Cuota_anioId_mes_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Cuota_anioId_mes_key",
+          "public",
+          "\"public\".\"Cuota\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Cuota_anioId_mes_key\" on \"Cuota\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"Cuota_anioId_mes_key\"",
+        "sql": "ALTER TABLE \"public\".\"Cuota\" ADD CONSTRAINT \"Cuota_anioId_mes_key\" UNIQUE (\"anioId\", \"mes\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"Cuota_anioId_mes_key\" exists on (anioId, mes)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "Cuota_anioId_mes_key",
+          "public",
+          "\"public\".\"Cuota\"",
+          "u",
+          "[\"anioId\",\"mes\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Cuota.Cuota_anioId_idx_b4ceb51a",
+    "label": "Create index \"Cuota_anioId_idx_b4ceb51a\" on \"Cuota\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Cuota_anioId_idx_b4ceb51a",
+        "table": "Cuota"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Cuota_anioId_idx_b4ceb51a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Cuota_anioId_idx_b4ceb51a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Cuota_anioId_idx_b4ceb51a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Cuota_anioId_idx_b4ceb51a\"",
+        "sql": "CREATE INDEX \"Cuota_anioId_idx_b4ceb51a\" ON \"public\".\"Cuota\" (\"anioId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Cuota_anioId_idx_b4ceb51a\" exists on \"Cuota\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Cuota_anioId_idx_b4ceb51a\"",
+          "i",
+          "I",
+          "\"public\".\"Cuota\"",
+          "btree",
+          "[\"anioId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DetalleDePago.DetalleDePago_cuotaId_idx_6ad29cb4",
+    "label": "Create index \"DetalleDePago_cuotaId_idx_6ad29cb4\" on \"DetalleDePago\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DetalleDePago_cuotaId_idx_6ad29cb4",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DetalleDePago_cuotaId_idx_6ad29cb4\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DetalleDePago_cuotaId_idx_6ad29cb4\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DetalleDePago_cuotaId_idx_6ad29cb4\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DetalleDePago_cuotaId_idx_6ad29cb4\"",
+        "sql": "CREATE INDEX \"DetalleDePago_cuotaId_idx_6ad29cb4\" ON \"public\".\"DetalleDePago\" (\"cuotaId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DetalleDePago_cuotaId_idx_6ad29cb4\" exists on \"DetalleDePago\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DetalleDePago_cuotaId_idx_6ad29cb4\"",
+          "i",
+          "I",
+          "\"public\".\"DetalleDePago\"",
+          "btree",
+          "[\"cuotaId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.DetalleDePago.DetalleDePago_pagoId_idx_4fe0f5a7",
+    "label": "Create index \"DetalleDePago_pagoId_idx_4fe0f5a7\" on \"DetalleDePago\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "DetalleDePago_pagoId_idx_4fe0f5a7",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"DetalleDePago_pagoId_idx_4fe0f5a7\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"DetalleDePago_pagoId_idx_4fe0f5a7\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"DetalleDePago_pagoId_idx_4fe0f5a7\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"DetalleDePago_pagoId_idx_4fe0f5a7\"",
+        "sql": "CREATE INDEX \"DetalleDePago_pagoId_idx_4fe0f5a7\" ON \"public\".\"DetalleDePago\" (\"pagoId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"DetalleDePago_pagoId_idx_4fe0f5a7\" exists on \"DetalleDePago\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"DetalleDePago_pagoId_idx_4fe0f5a7\"",
+          "i",
+          "I",
+          "\"public\".\"DetalleDePago\"",
+          "btree",
+          "[\"pagoId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.DetalleDePago.DetalleDePago_cuotaId_fkey",
+    "label": "Add foreign key \"DetalleDePago_cuotaId_fkey\" on \"DetalleDePago\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "DetalleDePago_cuotaId_fkey",
+        "table": "DetalleDePago"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"DetalleDePago_cuotaId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "DetalleDePago_cuotaId_fkey",
+          "public",
+          "\"public\".\"DetalleDePago\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"DetalleDePago_cuotaId_fkey\" on \"DetalleDePago\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"DetalleDePago_cuotaId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"DetalleDePago\"\nADD CONSTRAINT \"DetalleDePago_cuotaId_fkey\"\nFOREIGN KEY (\"cuotaId\")\nREFERENCES \"public\".\"Cuota\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"DetalleDePago_cuotaId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "DetalleDePago_cuotaId_fkey",
+          "public",
+          "\"public\".\"DetalleDePago\"",
+          "f",
+          "[\"cuotaId\"]",
+          "\"public\".\"Cuota\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
