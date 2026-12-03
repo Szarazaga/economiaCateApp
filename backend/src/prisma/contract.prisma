@@ -1,0 +1,73 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+namespace public {
+  model Anio {
+    id Int     @id(map: "Anio_pkey") @map("anio")
+    numero Int 
+    cuotas Cuota[]
+
+    @@map("Anio")
+  }
+
+  model Cuota {
+    mes              Int
+    montoSinHermanos Float
+    montoConHermanos Float
+    anioId           Int             @map("id")
+    detalleDePagos   DetalleDePago[]
+    anio             Anio            @relation(fields: [anioId], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "Cuota_añoId_fkey", index: false)
+
+    @@id([mes, anioId], map: "Cuota_pkey")
+  }
+
+  model Grupo {
+    id          Int          @id(map: "Grupo_pkey") @default(autoincrement())
+    nombre      String
+    patrulleros Patrullero[]
+
+    @@index([nombre], map: "Grupo_nombre_key", unique: true)
+  }
+
+  model Patrullero {
+    id            Int     @id(map: "Patrullero_pkey") @default(autoincrement())
+    nombre        String
+    apellido      String
+    tieneHermanos Boolean @default(false)
+    grupoId       Int
+    pagos         Pago[]
+    grupo         Grupo   @relation(fields: [grupoId], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "Patrullero_grupoId_fkey", index: false)
+  }
+
+  model Pago {
+    id             Int                          @id(map: "Pago_pkey") @default(autoincrement())
+    tipoDePago     pg.enum(TipoDePago)
+    fecha          DateTime(storage: timestamp) @default(now())
+    montoTotal     Float
+    patrulleroId   Int
+    detalleDePagos DetalleDePago[]
+    patrullero     Patrullero                   @relation(fields: [patrulleroId], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "Pago_patrulleroId_fkey", index: false)
+  }
+
+  model DetalleDePago {
+    detalleId    Int   @id(map: "DetalleDePago_pkey") @default(autoincrement())
+    montoAbonado Float
+    pagoId       Int
+    cuotaMes     Int
+    cuotaAnio    Int   @map("cuotaAnio")
+    cuota        Cuota @relation(fields: [cuotaMes, cuotaAnio], references: [mes, anioId], onDelete: Cascade, onUpdate: Cascade, map: "DetalleDePago_cuotaMes_cuotaAño_fkey", index: false)
+    pago         Pago  @relation(fields: [pagoId], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "DetalleDePago_pagoId_fkey", index: false)
+  }
+
+  model User {
+    id    Int     @id(map: "User_pkey") @default(autoincrement())
+    email String
+    name  String?
+
+    @@index([email], map: "User_email_key", unique: true)
+  }
+
+  native_enum TipoDePago {
+    Efectivo = "Efectivo"
+    Transferencia = "Transferencia"
+  }
+}
