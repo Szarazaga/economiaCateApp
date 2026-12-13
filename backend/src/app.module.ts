@@ -2,11 +2,15 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { PrismaService } from './prisma/prisma.service.js';
 import { UserModule } from './users/user.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PatrulleroModule } from './patrulleros/patrullero.module.js';
 import { GrupoModule } from './grupos/grupo.module.js';
 import { CicloLectivoModule } from './ciclo-lectivo/ciclo-lectivo.module.js';
+import { AuthModule } from '@thallesp/nestjs-better-auth';
+import { createAuth } from './utils/auth.js'; 
+import { CuotaModule } from './cuota/cuota.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -25,6 +29,11 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PatrulleroModule,
     GrupoModule,
     CicloLectivoModule,
+    AuthModule.forRootAsync({
+      inject: [PrismaService],            
+      useFactory: (prisma: PrismaService) => ({ auth: createAuth(prisma) }),
+    }),
+    CuotaModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -8,13 +8,20 @@ export class PatrulleroService {
     constructor( private readonly prisma: PrismaService){}
 
     async create( dto: CreatePatrulleroDTO){
-        const existingGroup = await this.prisma.db.orm.public.Grupo.where((g) => g.id.eq(dto.grupoId)).first();
+        
+        const existingGroup = await this.prisma.grupo.findUnique({
+            where: {
+                id: dto.grupoId,
+                deletedAt: null,
+            }
+        });
 
         if (!existingGroup){
             throw new NotFoundException(`No existe el grupo con id: '${dto.grupoId}'`)
         };
 
-        const data = await this.prisma.db.orm.public.Patrullero.create(dto);
+        const data = await this.prisma.patrullero.create( {data: dto}, );
+    
         return {
             message: 'Patrullero creado exitosamente',
             data
@@ -22,8 +29,14 @@ export class PatrulleroService {
     };
 
     async findById(id: number){
-        const data = await this.prisma.db.orm.public.Patrullero.where({id}).first();
         
+        const data = await this.prisma.patrullero.findUnique({
+            where: {
+                id,
+                deletedAt: null,
+            }
+        });
+
         if (!data){
             throw new NotFoundException(`No existe un patrullero con id: '${id}'`);
         };
@@ -37,24 +50,63 @@ export class PatrulleroService {
     async update(id: number, dto: UpdatePatrulleroDTO){
 
         // Existing patrullero validation
-        const existingPatrullero = await this.prisma.db.orm.public.Patrullero.where({id}).first();
+        const existingPatrullero = await this.prisma.patrullero.findUnique({
+            where: {
+                id,
+                deletedAt: null,
+            }
+        });
 
         if (!existingPatrullero){
             throw new NotFoundException(`No existe un patrullero con id: '${id}'`);
         };
 
         // Existing grupo validation 
-        const existingGrupo = await this.prisma.db.orm.public.Grupo.where({id: dto.grupoId}).first();
+        const existingGrupo = await this.prisma.grupo.findUnique({
+            where: {
+                id: dto.grupoId,
+                deletedAt: null,
+            }
+        });
 
         if (!existingGrupo){
             throw new NotFoundException(`No existe un grupo con id: '${dto.grupoId}'`)
         };
 
         // update patrullero
-        await this.prisma.db.orm.public.Patrullero.where({id}).update(dto);
+        await this.prisma.patrullero.update({
+            where: {
+                id,
+                deletedAt: null,
+            },
+            data: dto
+        });
 
         return {
             message: 'Patrullero actualizado exitosamente',
         }
     };
+
+    async remove(id: number){
+        
+        const existing = await this.prisma.patrullero.findUnique({
+            where: { 
+                id,
+                deletedAt: null,
+            },
+        });
+
+        if (!existing){
+            throw new NotFoundException(`No existe un patrullero con el id: '${id}'`);
+        };
+
+        await this.prisma.patrullero.update({
+            where: { id, deletedAt: null },
+            data: { deletedAt: new Date() }
+        });
+    
+        return {
+            message: `Patrullero '${existing.nombre}' eliminado exitosamente`
+        };
+    }
 };

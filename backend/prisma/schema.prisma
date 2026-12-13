@@ -1,0 +1,152 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CicloLectivo {
+  fechaFin    DateTime @db.Timestamptz(3)
+  fechaInicio DateTime @db.Timestamptz(3)
+  id          Int      @id @default(autoincrement())
+  anio        Int
+  Cuota       Cuota[]
+  deletedAt DateTime? // Soft delete
+  // La unicidad de `anio` es un índice único parcial (WHERE deletedAt IS NULL),
+  // definido en la migración SQL. Prisma no soporta índices parciales en el schema.
+}
+
+model Cuota {
+  mes              Int
+  montoConHermanos Decimal         @db.Decimal(10, 2)
+  montoSinHermanos Decimal         @db.Decimal(10, 2)
+  id               Int             @id @default(autoincrement())
+  cicloLectivoId   Int
+  CicloLectivo     CicloLectivo    @relation(fields: [cicloLectivoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  DetalleDePago    DetalleDePago[]
+  deletedAt DateTime? // Soft delete
+  // La unicidad de (cicloLectivoId, mes) es un índice único parcial
+  // (WHERE deletedAt IS NULL), definido en la migración SQL. Prisma no
+  // soporta índices parciales en el schema.
+  @@index([cicloLectivoId], map: "Cuota_cicloLectivoId_idx_c9027949")
+}
+
+model DetalleDePago {
+  montoAbonado Decimal @db.Decimal(10, 2)
+  pagoId       Int
+  id           Int     @id @default(autoincrement())
+  cuotaId      Int
+  Cuota        Cuota   @relation(fields: [cuotaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Pago         Pago    @relation(fields: [pagoId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([cuotaId], map: "DetalleDePago_cuotaId_idx_6ad29cb4")
+  @@index([pagoId], map: "DetalleDePago_pagoId_idx_4fe0f5a7")
+}
+
+model Grupo {
+  id         Int          @id @default(autoincrement())
+  nombre     String
+  Patrullero Patrullero[]
+  deletedAt DateTime? // Soft delete
+  // La unicidad de `nombre` es un índice único parcial (WHERE deletedAt IS NULL),
+  // definido en la migración SQL. Prisma no soporta índices parciales en el schema.
+}
+
+model Pago {
+  fecha         DateTime        @default(now())
+  id            Int             @id @default(autoincrement())
+  montoTotal    Decimal         @db.Decimal(10, 2)
+  patrulleroId  Int
+  tipoDePago    TipoDePago
+  DetalleDePago DetalleDePago[]
+  Patrullero    Patrullero      @relation(fields: [patrulleroId], references: [id], onDelete: Cascade)
+}
+
+model Patrullero {
+  apellido      String
+  grupoId       Int
+  id            Int     @id @default(autoincrement())
+  nombre        String
+  tieneHermanos Boolean @default(false)
+  Pago          Pago[]
+  Grupo         Grupo   @relation(fields: [grupoId], references: [id], onDelete: Cascade)
+  deletedAt DateTime? // Soft delete
+}
+
+enum TipoDePago {
+  Efectivo
+  Transferencia
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  role       String?
+  banned     Boolean?  @default(false)
+  banReason  String?
+  banExpires DateTime?
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  impersonatedBy String?
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}

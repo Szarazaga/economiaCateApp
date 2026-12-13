@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, Query, Param, ParseIntPipe, Patch } from '@nestjs/common';
+import { Controller, Post, Body, Get, Query, Param, ParseIntPipe, Patch, Delete } from '@nestjs/common';
 import { GrupoService } from './grupo.service.js';
 import { CreateGrupoDTO } from './dto/create-grupo.dto.js';
 import { GetGruposQueryDTO } from './dto/get-grupos-query.dto.js';
@@ -34,5 +34,10 @@ export class GrupoController {
   @Patch(':id')
   updateGrupo(@Param('id', ParseIntPipe) id: number, @Body() updateGrupoDTO: UpdateGrupoDTO ){
     return this.grupoService.update(id, updateGrupoDTO)
+  };
+
+  @Delete(':id')
+  deleteGrupo(@Param('id', ParseIntPipe) id: number){
+    return this.grupoService.remove(id)
   };
 };

@@ -5,6 +5,7 @@ import { ValidationPipe } from '@nestjs/common/pipes/index.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
+    bodyParser: false, // Required for Better Auth
   });
 
   // Prefixes all routes with /api/v1
