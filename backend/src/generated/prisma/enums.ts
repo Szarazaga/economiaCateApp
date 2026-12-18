@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const EstadoDePago = {
+  Activo: 'Activo',
+  Anulado: 'Anulado'
+} as const
+
+export type EstadoDePago = (typeof EstadoDePago)[keyof typeof EstadoDePago]
+
+
 export const TipoDePago = {
   Efectivo: 'Efectivo',
   Transferencia: 'Transferencia'

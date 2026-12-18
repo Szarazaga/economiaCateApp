@@ -55,14 +55,26 @@ model Grupo {
   // definido en la migración SQL. Prisma no soporta índices parciales en el schema.
 }
 
+enum EstadoDePago {
+  Activo
+  Anulado
+}
+
 model Pago {
-  fecha         DateTime        @default(now())
-  id            Int             @id @default(autoincrement())
-  montoTotal    Decimal         @db.Decimal(10, 2)
-  patrulleroId  Int
-  tipoDePago    TipoDePago
-  DetalleDePago DetalleDePago[]
-  Patrullero    Patrullero      @relation(fields: [patrulleroId], references: [id], onDelete: Cascade)
+  fecha           DateTime        @default(now())
+  id              Int             @id @default(autoincrement())
+  montoTotal      Decimal         @db.Decimal(10, 2)
+  patrulleroId    Int
+  tipoDePago      TipoDePago
+  estado          EstadoDePago    @default(Activo)
+  anuladoAt       DateTime?
+  anuladoPorId    String?
+  anuladoPor      User?           @relation(fields: [anuladoPorId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  motivoAnulacion String?
+  DetalleDePago   DetalleDePago[]
+  Patrullero      Patrullero      @relation(fields: [patrulleroId], references: [id], onDelete: Cascade)
+
+  @@index([anuladoPorId])
 }
 
 model Patrullero {
@@ -82,7 +94,7 @@ enum TipoDePago {
 }
 
 model User {
-  id            String    @id
+  id            String    @id 
   name          String
   email         String
   emailVerified Boolean   @default(false)
@@ -91,6 +103,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  PagosAnulados Pago[]
 
   role       String?
   banned     Boolean?  @default(false)
@@ -149,4 +162,13 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model Invitation {
+  id          Int       @id @default(autoincrement())
+  token       String    @unique
+  role        String    @default("delegado") 
+  expiresAt   DateTime
+  usedAt      DateTime? 
+  createdAt   DateTime  @default(now())
 }

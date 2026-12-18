@@ -44,6 +44,10 @@ export type PagoMinAggregateOutputType = {
   montoTotal: runtime.Decimal | null
   patrulleroId: number | null
   tipoDePago: $Enums.TipoDePago | null
+  estado: $Enums.EstadoDePago | null
+  anuladoAt: Date | null
+  anuladoPorId: string | null
+  motivoAnulacion: string | null
 }
 
 export type PagoMaxAggregateOutputType = {
@@ -52,6 +56,10 @@ export type PagoMaxAggregateOutputType = {
   montoTotal: runtime.Decimal | null
   patrulleroId: number | null
   tipoDePago: $Enums.TipoDePago | null
+  estado: $Enums.EstadoDePago | null
+  anuladoAt: Date | null
+  anuladoPorId: string | null
+  motivoAnulacion: string | null
 }
 
 export type PagoCountAggregateOutputType = {
@@ -60,6 +68,10 @@ export type PagoCountAggregateOutputType = {
   montoTotal: number
   patrulleroId: number
   tipoDePago: number
+  estado: number
+  anuladoAt: number
+  anuladoPorId: number
+  motivoAnulacion: number
   _all: number
 }
 
@@ -82,6 +94,10 @@ export type PagoMinAggregateInputType = {
   montoTotal?: true
   patrulleroId?: true
   tipoDePago?: true
+  estado?: true
+  anuladoAt?: true
+  anuladoPorId?: true
+  motivoAnulacion?: true
 }
 
 export type PagoMaxAggregateInputType = {
@@ -90,6 +106,10 @@ export type PagoMaxAggregateInputType = {
   montoTotal?: true
   patrulleroId?: true
   tipoDePago?: true
+  estado?: true
+  anuladoAt?: true
+  anuladoPorId?: true
+  motivoAnulacion?: true
 }
 
 export type PagoCountAggregateInputType = {
@@ -98,6 +118,10 @@ export type PagoCountAggregateInputType = {
   montoTotal?: true
   patrulleroId?: true
   tipoDePago?: true
+  estado?: true
+  anuladoAt?: true
+  anuladoPorId?: true
+  motivoAnulacion?: true
   _all?: true
 }
 
@@ -193,6 +217,10 @@ export type PagoGroupByOutputType = {
   montoTotal: runtime.Decimal
   patrulleroId: number
   tipoDePago: $Enums.TipoDePago
+  estado: $Enums.EstadoDePago
+  anuladoAt: Date | null
+  anuladoPorId: string | null
+  motivoAnulacion: string | null
   _count: PagoCountAggregateOutputType | null
   _avg: PagoAvgAggregateOutputType | null
   _sum: PagoSumAggregateOutputType | null
@@ -224,6 +252,11 @@ export type PagoWhereInput = {
   montoTotal?: Prisma.DecimalFilter<"Pago"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId?: Prisma.IntFilter<"Pago"> | number
   tipoDePago?: Prisma.EnumTipoDePagoFilter<"Pago"> | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFilter<"Pago"> | $Enums.EstadoDePago
+  anuladoAt?: Prisma.DateTimeNullableFilter<"Pago"> | Date | string | null
+  anuladoPorId?: Prisma.StringNullableFilter<"Pago"> | string | null
+  motivoAnulacion?: Prisma.StringNullableFilter<"Pago"> | string | null
+  anuladoPor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   DetalleDePago?: Prisma.DetalleDePagoListRelationFilter
   Patrullero?: Prisma.XOR<Prisma.PatrulleroScalarRelationFilter, Prisma.PatrulleroWhereInput>
 }
@@ -234,6 +267,11 @@ export type PagoOrderByWithRelationInput = {
   montoTotal?: Prisma.SortOrder
   patrulleroId?: Prisma.SortOrder
   tipoDePago?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  anuladoAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  anuladoPorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  motivoAnulacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  anuladoPor?: Prisma.UserOrderByWithRelationInput
   DetalleDePago?: Prisma.DetalleDePagoOrderByRelationAggregateInput
   Patrullero?: Prisma.PatrulleroOrderByWithRelationInput
 }
@@ -247,6 +285,11 @@ export type PagoWhereUniqueInput = Prisma.AtLeast<{
   montoTotal?: Prisma.DecimalFilter<"Pago"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId?: Prisma.IntFilter<"Pago"> | number
   tipoDePago?: Prisma.EnumTipoDePagoFilter<"Pago"> | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFilter<"Pago"> | $Enums.EstadoDePago
+  anuladoAt?: Prisma.DateTimeNullableFilter<"Pago"> | Date | string | null
+  anuladoPorId?: Prisma.StringNullableFilter<"Pago"> | string | null
+  motivoAnulacion?: Prisma.StringNullableFilter<"Pago"> | string | null
+  anuladoPor?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   DetalleDePago?: Prisma.DetalleDePagoListRelationFilter
   Patrullero?: Prisma.XOR<Prisma.PatrulleroScalarRelationFilter, Prisma.PatrulleroWhereInput>
 }, "id">
@@ -257,6 +300,10 @@ export type PagoOrderByWithAggregationInput = {
   montoTotal?: Prisma.SortOrder
   patrulleroId?: Prisma.SortOrder
   tipoDePago?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  anuladoAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  anuladoPorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  motivoAnulacion?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PagoCountOrderByAggregateInput
   _avg?: Prisma.PagoAvgOrderByAggregateInput
   _max?: Prisma.PagoMaxOrderByAggregateInput
@@ -273,12 +320,20 @@ export type PagoScalarWhereWithAggregatesInput = {
   montoTotal?: Prisma.DecimalWithAggregatesFilter<"Pago"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId?: Prisma.IntWithAggregatesFilter<"Pago"> | number
   tipoDePago?: Prisma.EnumTipoDePagoWithAggregatesFilter<"Pago"> | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoWithAggregatesFilter<"Pago"> | $Enums.EstadoDePago
+  anuladoAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Pago"> | Date | string | null
+  anuladoPorId?: Prisma.StringNullableWithAggregatesFilter<"Pago"> | string | null
+  motivoAnulacion?: Prisma.StringNullableWithAggregatesFilter<"Pago"> | string | null
 }
 
 export type PagoCreateInput = {
   fecha?: Date | string
   montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  motivoAnulacion?: string | null
+  anuladoPor?: Prisma.UserCreateNestedOneWithoutPagosAnuladosInput
   DetalleDePago?: Prisma.DetalleDePagoCreateNestedManyWithoutPagoInput
   Patrullero: Prisma.PatrulleroCreateNestedOneWithoutPagoInput
 }
@@ -289,6 +344,10 @@ export type PagoUncheckedCreateInput = {
   montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId: number
   tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  anuladoPorId?: string | null
+  motivoAnulacion?: string | null
   DetalleDePago?: Prisma.DetalleDePagoUncheckedCreateNestedManyWithoutPagoInput
 }
 
@@ -296,6 +355,10 @@ export type PagoUpdateInput = {
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  anuladoPor?: Prisma.UserUpdateOneWithoutPagosAnuladosNestedInput
   DetalleDePago?: Prisma.DetalleDePagoUpdateManyWithoutPagoNestedInput
   Patrullero?: Prisma.PatrulleroUpdateOneRequiredWithoutPagoNestedInput
 }
@@ -306,6 +369,10 @@ export type PagoUncheckedUpdateInput = {
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId?: Prisma.IntFieldUpdateOperationsInput | number
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  anuladoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DetalleDePago?: Prisma.DetalleDePagoUncheckedUpdateManyWithoutPagoNestedInput
 }
 
@@ -315,12 +382,19 @@ export type PagoCreateManyInput = {
   montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId: number
   tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  anuladoPorId?: string | null
+  motivoAnulacion?: string | null
 }
 
 export type PagoUpdateManyMutationInput = {
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PagoUncheckedUpdateManyInput = {
@@ -329,6 +403,10 @@ export type PagoUncheckedUpdateManyInput = {
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId?: Prisma.IntFieldUpdateOperationsInput | number
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  anuladoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PagoScalarRelationFilter = {
@@ -342,6 +420,10 @@ export type PagoCountOrderByAggregateInput = {
   montoTotal?: Prisma.SortOrder
   patrulleroId?: Prisma.SortOrder
   tipoDePago?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  anuladoAt?: Prisma.SortOrder
+  anuladoPorId?: Prisma.SortOrder
+  motivoAnulacion?: Prisma.SortOrder
 }
 
 export type PagoAvgOrderByAggregateInput = {
@@ -356,6 +438,10 @@ export type PagoMaxOrderByAggregateInput = {
   montoTotal?: Prisma.SortOrder
   patrulleroId?: Prisma.SortOrder
   tipoDePago?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  anuladoAt?: Prisma.SortOrder
+  anuladoPorId?: Prisma.SortOrder
+  motivoAnulacion?: Prisma.SortOrder
 }
 
 export type PagoMinOrderByAggregateInput = {
@@ -364,6 +450,10 @@ export type PagoMinOrderByAggregateInput = {
   montoTotal?: Prisma.SortOrder
   patrulleroId?: Prisma.SortOrder
   tipoDePago?: Prisma.SortOrder
+  estado?: Prisma.SortOrder
+  anuladoAt?: Prisma.SortOrder
+  anuladoPorId?: Prisma.SortOrder
+  motivoAnulacion?: Prisma.SortOrder
 }
 
 export type PagoSumOrderByAggregateInput = {
@@ -398,6 +488,14 @@ export type PagoUpdateOneRequiredWithoutDetalleDePagoNestedInput = {
 
 export type EnumTipoDePagoFieldUpdateOperationsInput = {
   set?: $Enums.TipoDePago
+}
+
+export type EnumEstadoDePagoFieldUpdateOperationsInput = {
+  set?: $Enums.EstadoDePago
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type PagoCreateNestedManyWithoutPatrulleroInput = {
@@ -442,10 +540,56 @@ export type PagoUncheckedUpdateManyWithoutPatrulleroNestedInput = {
   deleteMany?: Prisma.PagoScalarWhereInput | Prisma.PagoScalarWhereInput[]
 }
 
+export type PagoCreateNestedManyWithoutAnuladoPorInput = {
+  create?: Prisma.XOR<Prisma.PagoCreateWithoutAnuladoPorInput, Prisma.PagoUncheckedCreateWithoutAnuladoPorInput> | Prisma.PagoCreateWithoutAnuladoPorInput[] | Prisma.PagoUncheckedCreateWithoutAnuladoPorInput[]
+  connectOrCreate?: Prisma.PagoCreateOrConnectWithoutAnuladoPorInput | Prisma.PagoCreateOrConnectWithoutAnuladoPorInput[]
+  createMany?: Prisma.PagoCreateManyAnuladoPorInputEnvelope
+  connect?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+}
+
+export type PagoUncheckedCreateNestedManyWithoutAnuladoPorInput = {
+  create?: Prisma.XOR<Prisma.PagoCreateWithoutAnuladoPorInput, Prisma.PagoUncheckedCreateWithoutAnuladoPorInput> | Prisma.PagoCreateWithoutAnuladoPorInput[] | Prisma.PagoUncheckedCreateWithoutAnuladoPorInput[]
+  connectOrCreate?: Prisma.PagoCreateOrConnectWithoutAnuladoPorInput | Prisma.PagoCreateOrConnectWithoutAnuladoPorInput[]
+  createMany?: Prisma.PagoCreateManyAnuladoPorInputEnvelope
+  connect?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+}
+
+export type PagoUpdateManyWithoutAnuladoPorNestedInput = {
+  create?: Prisma.XOR<Prisma.PagoCreateWithoutAnuladoPorInput, Prisma.PagoUncheckedCreateWithoutAnuladoPorInput> | Prisma.PagoCreateWithoutAnuladoPorInput[] | Prisma.PagoUncheckedCreateWithoutAnuladoPorInput[]
+  connectOrCreate?: Prisma.PagoCreateOrConnectWithoutAnuladoPorInput | Prisma.PagoCreateOrConnectWithoutAnuladoPorInput[]
+  upsert?: Prisma.PagoUpsertWithWhereUniqueWithoutAnuladoPorInput | Prisma.PagoUpsertWithWhereUniqueWithoutAnuladoPorInput[]
+  createMany?: Prisma.PagoCreateManyAnuladoPorInputEnvelope
+  set?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+  disconnect?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+  delete?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+  connect?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+  update?: Prisma.PagoUpdateWithWhereUniqueWithoutAnuladoPorInput | Prisma.PagoUpdateWithWhereUniqueWithoutAnuladoPorInput[]
+  updateMany?: Prisma.PagoUpdateManyWithWhereWithoutAnuladoPorInput | Prisma.PagoUpdateManyWithWhereWithoutAnuladoPorInput[]
+  deleteMany?: Prisma.PagoScalarWhereInput | Prisma.PagoScalarWhereInput[]
+}
+
+export type PagoUncheckedUpdateManyWithoutAnuladoPorNestedInput = {
+  create?: Prisma.XOR<Prisma.PagoCreateWithoutAnuladoPorInput, Prisma.PagoUncheckedCreateWithoutAnuladoPorInput> | Prisma.PagoCreateWithoutAnuladoPorInput[] | Prisma.PagoUncheckedCreateWithoutAnuladoPorInput[]
+  connectOrCreate?: Prisma.PagoCreateOrConnectWithoutAnuladoPorInput | Prisma.PagoCreateOrConnectWithoutAnuladoPorInput[]
+  upsert?: Prisma.PagoUpsertWithWhereUniqueWithoutAnuladoPorInput | Prisma.PagoUpsertWithWhereUniqueWithoutAnuladoPorInput[]
+  createMany?: Prisma.PagoCreateManyAnuladoPorInputEnvelope
+  set?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+  disconnect?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+  delete?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+  connect?: Prisma.PagoWhereUniqueInput | Prisma.PagoWhereUniqueInput[]
+  update?: Prisma.PagoUpdateWithWhereUniqueWithoutAnuladoPorInput | Prisma.PagoUpdateWithWhereUniqueWithoutAnuladoPorInput[]
+  updateMany?: Prisma.PagoUpdateManyWithWhereWithoutAnuladoPorInput | Prisma.PagoUpdateManyWithWhereWithoutAnuladoPorInput[]
+  deleteMany?: Prisma.PagoScalarWhereInput | Prisma.PagoScalarWhereInput[]
+}
+
 export type PagoCreateWithoutDetalleDePagoInput = {
   fecha?: Date | string
   montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  motivoAnulacion?: string | null
+  anuladoPor?: Prisma.UserCreateNestedOneWithoutPagosAnuladosInput
   Patrullero: Prisma.PatrulleroCreateNestedOneWithoutPagoInput
 }
 
@@ -455,6 +599,10 @@ export type PagoUncheckedCreateWithoutDetalleDePagoInput = {
   montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId: number
   tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  anuladoPorId?: string | null
+  motivoAnulacion?: string | null
 }
 
 export type PagoCreateOrConnectWithoutDetalleDePagoInput = {
@@ -477,6 +625,10 @@ export type PagoUpdateWithoutDetalleDePagoInput = {
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  anuladoPor?: Prisma.UserUpdateOneWithoutPagosAnuladosNestedInput
   Patrullero?: Prisma.PatrulleroUpdateOneRequiredWithoutPagoNestedInput
 }
 
@@ -486,12 +638,20 @@ export type PagoUncheckedUpdateWithoutDetalleDePagoInput = {
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId?: Prisma.IntFieldUpdateOperationsInput | number
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  anuladoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PagoCreateWithoutPatrulleroInput = {
   fecha?: Date | string
   montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  motivoAnulacion?: string | null
+  anuladoPor?: Prisma.UserCreateNestedOneWithoutPagosAnuladosInput
   DetalleDePago?: Prisma.DetalleDePagoCreateNestedManyWithoutPagoInput
 }
 
@@ -500,6 +660,10 @@ export type PagoUncheckedCreateWithoutPatrulleroInput = {
   id?: number
   montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  anuladoPorId?: string | null
+  motivoAnulacion?: string | null
   DetalleDePago?: Prisma.DetalleDePagoUncheckedCreateNestedManyWithoutPagoInput
 }
 
@@ -538,6 +702,59 @@ export type PagoScalarWhereInput = {
   montoTotal?: Prisma.DecimalFilter<"Pago"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   patrulleroId?: Prisma.IntFilter<"Pago"> | number
   tipoDePago?: Prisma.EnumTipoDePagoFilter<"Pago"> | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFilter<"Pago"> | $Enums.EstadoDePago
+  anuladoAt?: Prisma.DateTimeNullableFilter<"Pago"> | Date | string | null
+  anuladoPorId?: Prisma.StringNullableFilter<"Pago"> | string | null
+  motivoAnulacion?: Prisma.StringNullableFilter<"Pago"> | string | null
+}
+
+export type PagoCreateWithoutAnuladoPorInput = {
+  fecha?: Date | string
+  montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  motivoAnulacion?: string | null
+  DetalleDePago?: Prisma.DetalleDePagoCreateNestedManyWithoutPagoInput
+  Patrullero: Prisma.PatrulleroCreateNestedOneWithoutPagoInput
+}
+
+export type PagoUncheckedCreateWithoutAnuladoPorInput = {
+  fecha?: Date | string
+  id?: number
+  montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  patrulleroId: number
+  tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  motivoAnulacion?: string | null
+  DetalleDePago?: Prisma.DetalleDePagoUncheckedCreateNestedManyWithoutPagoInput
+}
+
+export type PagoCreateOrConnectWithoutAnuladoPorInput = {
+  where: Prisma.PagoWhereUniqueInput
+  create: Prisma.XOR<Prisma.PagoCreateWithoutAnuladoPorInput, Prisma.PagoUncheckedCreateWithoutAnuladoPorInput>
+}
+
+export type PagoCreateManyAnuladoPorInputEnvelope = {
+  data: Prisma.PagoCreateManyAnuladoPorInput | Prisma.PagoCreateManyAnuladoPorInput[]
+  skipDuplicates?: boolean
+}
+
+export type PagoUpsertWithWhereUniqueWithoutAnuladoPorInput = {
+  where: Prisma.PagoWhereUniqueInput
+  update: Prisma.XOR<Prisma.PagoUpdateWithoutAnuladoPorInput, Prisma.PagoUncheckedUpdateWithoutAnuladoPorInput>
+  create: Prisma.XOR<Prisma.PagoCreateWithoutAnuladoPorInput, Prisma.PagoUncheckedCreateWithoutAnuladoPorInput>
+}
+
+export type PagoUpdateWithWhereUniqueWithoutAnuladoPorInput = {
+  where: Prisma.PagoWhereUniqueInput
+  data: Prisma.XOR<Prisma.PagoUpdateWithoutAnuladoPorInput, Prisma.PagoUncheckedUpdateWithoutAnuladoPorInput>
+}
+
+export type PagoUpdateManyWithWhereWithoutAnuladoPorInput = {
+  where: Prisma.PagoScalarWhereInput
+  data: Prisma.XOR<Prisma.PagoUpdateManyMutationInput, Prisma.PagoUncheckedUpdateManyWithoutAnuladoPorInput>
 }
 
 export type PagoCreateManyPatrulleroInput = {
@@ -545,12 +762,20 @@ export type PagoCreateManyPatrulleroInput = {
   id?: number
   montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  anuladoPorId?: string | null
+  motivoAnulacion?: string | null
 }
 
 export type PagoUpdateWithoutPatrulleroInput = {
   fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  anuladoPor?: Prisma.UserUpdateOneWithoutPagosAnuladosNestedInput
   DetalleDePago?: Prisma.DetalleDePagoUpdateManyWithoutPagoNestedInput
 }
 
@@ -559,6 +784,10 @@ export type PagoUncheckedUpdateWithoutPatrulleroInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  anuladoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DetalleDePago?: Prisma.DetalleDePagoUncheckedUpdateManyWithoutPagoNestedInput
 }
 
@@ -567,6 +796,55 @@ export type PagoUncheckedUpdateManyWithoutPatrulleroInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  anuladoPorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type PagoCreateManyAnuladoPorInput = {
+  fecha?: Date | string
+  id?: number
+  montoTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  patrulleroId: number
+  tipoDePago: $Enums.TipoDePago
+  estado?: $Enums.EstadoDePago
+  anuladoAt?: Date | string | null
+  motivoAnulacion?: string | null
+}
+
+export type PagoUpdateWithoutAnuladoPorInput = {
+  fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  DetalleDePago?: Prisma.DetalleDePagoUpdateManyWithoutPagoNestedInput
+  Patrullero?: Prisma.PatrulleroUpdateOneRequiredWithoutPagoNestedInput
+}
+
+export type PagoUncheckedUpdateWithoutAnuladoPorInput = {
+  fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  patrulleroId?: Prisma.IntFieldUpdateOperationsInput | number
+  tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  DetalleDePago?: Prisma.DetalleDePagoUncheckedUpdateManyWithoutPagoNestedInput
+}
+
+export type PagoUncheckedUpdateManyWithoutAnuladoPorInput = {
+  fecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  montoTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  patrulleroId?: Prisma.IntFieldUpdateOperationsInput | number
+  tipoDePago?: Prisma.EnumTipoDePagoFieldUpdateOperationsInput | $Enums.TipoDePago
+  estado?: Prisma.EnumEstadoDePagoFieldUpdateOperationsInput | $Enums.EstadoDePago
+  anuladoAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  motivoAnulacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -606,6 +884,11 @@ export type PagoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   montoTotal?: boolean
   patrulleroId?: boolean
   tipoDePago?: boolean
+  estado?: boolean
+  anuladoAt?: boolean
+  anuladoPorId?: boolean
+  motivoAnulacion?: boolean
+  anuladoPor?: boolean | Prisma.Pago$anuladoPorArgs<ExtArgs>
   DetalleDePago?: boolean | Prisma.Pago$DetalleDePagoArgs<ExtArgs>
   Patrullero?: boolean | Prisma.PatrulleroDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.PagoCountOutputTypeDefaultArgs<ExtArgs>
@@ -617,6 +900,11 @@ export type PagoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   montoTotal?: boolean
   patrulleroId?: boolean
   tipoDePago?: boolean
+  estado?: boolean
+  anuladoAt?: boolean
+  anuladoPorId?: boolean
+  motivoAnulacion?: boolean
+  anuladoPor?: boolean | Prisma.Pago$anuladoPorArgs<ExtArgs>
   Patrullero?: boolean | Prisma.PatrulleroDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pago"]>
 
@@ -626,6 +914,11 @@ export type PagoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   montoTotal?: boolean
   patrulleroId?: boolean
   tipoDePago?: boolean
+  estado?: boolean
+  anuladoAt?: boolean
+  anuladoPorId?: boolean
+  motivoAnulacion?: boolean
+  anuladoPor?: boolean | Prisma.Pago$anuladoPorArgs<ExtArgs>
   Patrullero?: boolean | Prisma.PatrulleroDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pago"]>
 
@@ -635,24 +928,32 @@ export type PagoSelectScalar = {
   montoTotal?: boolean
   patrulleroId?: boolean
   tipoDePago?: boolean
+  estado?: boolean
+  anuladoAt?: boolean
+  anuladoPorId?: boolean
+  motivoAnulacion?: boolean
 }
 
-export type PagoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"fecha" | "id" | "montoTotal" | "patrulleroId" | "tipoDePago", ExtArgs["result"]["pago"]>
+export type PagoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"fecha" | "id" | "montoTotal" | "patrulleroId" | "tipoDePago" | "estado" | "anuladoAt" | "anuladoPorId" | "motivoAnulacion", ExtArgs["result"]["pago"]>
 export type PagoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  anuladoPor?: boolean | Prisma.Pago$anuladoPorArgs<ExtArgs>
   DetalleDePago?: boolean | Prisma.Pago$DetalleDePagoArgs<ExtArgs>
   Patrullero?: boolean | Prisma.PatrulleroDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.PagoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PagoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  anuladoPor?: boolean | Prisma.Pago$anuladoPorArgs<ExtArgs>
   Patrullero?: boolean | Prisma.PatrulleroDefaultArgs<ExtArgs>
 }
 export type PagoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  anuladoPor?: boolean | Prisma.Pago$anuladoPorArgs<ExtArgs>
   Patrullero?: boolean | Prisma.PatrulleroDefaultArgs<ExtArgs>
 }
 
 export type $PagoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Pago"
   objects: {
+    anuladoPor: Prisma.$UserPayload<ExtArgs> | null
     DetalleDePago: Prisma.$DetalleDePagoPayload<ExtArgs>[]
     Patrullero: Prisma.$PatrulleroPayload<ExtArgs>
   }
@@ -662,6 +963,10 @@ export type $PagoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     montoTotal: runtime.Decimal
     patrulleroId: number
     tipoDePago: $Enums.TipoDePago
+    estado: $Enums.EstadoDePago
+    anuladoAt: Date | null
+    anuladoPorId: string | null
+    motivoAnulacion: string | null
   }, ExtArgs["result"]["pago"]>
   composites: {}
 }
@@ -1056,6 +1361,7 @@ readonly fields: PagoFieldRefs;
  */
 export interface Prisma__PagoClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  anuladoPor<T extends Prisma.Pago$anuladoPorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pago$anuladoPorArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   DetalleDePago<T extends Prisma.Pago$DetalleDePagoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pago$DetalleDePagoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DetalleDePagoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Patrullero<T extends Prisma.PatrulleroDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PatrulleroDefaultArgs<ExtArgs>>): Prisma.Prisma__PatrulleroClient<runtime.Types.Result.GetResult<Prisma.$PatrulleroPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1092,6 +1398,10 @@ export interface PagoFieldRefs {
   readonly montoTotal: Prisma.FieldRef<"Pago", 'Decimal'>
   readonly patrulleroId: Prisma.FieldRef<"Pago", 'Int'>
   readonly tipoDePago: Prisma.FieldRef<"Pago", 'TipoDePago'>
+  readonly estado: Prisma.FieldRef<"Pago", 'EstadoDePago'>
+  readonly anuladoAt: Prisma.FieldRef<"Pago", 'DateTime'>
+  readonly anuladoPorId: Prisma.FieldRef<"Pago", 'String'>
+  readonly motivoAnulacion: Prisma.FieldRef<"Pago", 'String'>
 }
     
 
@@ -1490,6 +1800,25 @@ export type PagoDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Pagos to delete.
    */
   limit?: number
+}
+
+/**
+ * Pago.anuladoPor
+ */
+export type Pago$anuladoPorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

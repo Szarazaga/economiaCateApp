@@ -3,7 +3,6 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaService } from './prisma/prisma.service.js';
-import { UserModule } from './users/user.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PatrulleroModule } from './patrulleros/patrullero.module.js';
 import { GrupoModule } from './grupos/grupo.module.js';
@@ -11,6 +10,8 @@ import { CicloLectivoModule } from './ciclo-lectivo/ciclo-lectivo.module.js';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
 import { createAuth } from './utils/auth.js'; 
 import { CuotaModule } from './cuota/cuota.module.js';
+import { InvitationModule } from './invitation/invitation.module.js';
+import { PagoModule } from './pago/pago.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -24,7 +25,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'economiaCateApp',
     }),
-    UserModule,
     PrismaModule,
     PatrulleroModule,
     GrupoModule,
@@ -34,6 +34,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       useFactory: (prisma: PrismaService) => ({ auth: createAuth(prisma) }),
     }),
     CuotaModule,
+    InvitationModule,
+    PagoModule,
   ],
   controllers: [AppController],
   providers: [AppService],

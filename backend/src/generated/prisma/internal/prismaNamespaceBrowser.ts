@@ -60,7 +60,8 @@ export const ModelName = {
   User: 'User',
   Session: 'Session',
   Account: 'Account',
-  Verification: 'Verification'
+  Verification: 'Verification',
+  Invitation: 'Invitation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -126,7 +127,11 @@ export const PagoScalarFieldEnum = {
   id: 'id',
   montoTotal: 'montoTotal',
   patrulleroId: 'patrulleroId',
-  tipoDePago: 'tipoDePago'
+  tipoDePago: 'tipoDePago',
+  estado: 'estado',
+  anuladoAt: 'anuladoAt',
+  anuladoPorId: 'anuladoPorId',
+  motivoAnulacion: 'motivoAnulacion'
 } as const
 
 export type PagoScalarFieldEnum = (typeof PagoScalarFieldEnum)[keyof typeof PagoScalarFieldEnum]
@@ -205,6 +210,18 @@ export const VerificationScalarFieldEnum = {
 } as const
 
 export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
+
+
+export const InvitationScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  role: 'role',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type InvitationScalarFieldEnum = (typeof InvitationScalarFieldEnum)[keyof typeof InvitationScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -163,27 +163,11 @@ export type EnumTipoDePagoFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel> | $Enums.TipoDePago
 }
 
-export type EnumTipoDePagoWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TipoDePago | Prisma.EnumTipoDePagoFieldRefInput<$PrismaModel>
-  in?: $Enums.TipoDePago[] | Prisma.ListEnumTipoDePagoFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TipoDePago[] | Prisma.ListEnumTipoDePagoFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTipoDePagoWithAggregatesFilter<$PrismaModel> | $Enums.TipoDePago
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel>
-}
-
-export type BoolFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
-}
-
-export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedBoolFilter<$PrismaModel>
-  _max?: Prisma.NestedBoolFilter<$PrismaModel>
+export type EnumEstadoDePagoFilter<$PrismaModel = never> = {
+  equals?: $Enums.EstadoDePago | Prisma.EnumEstadoDePagoFieldRefInput<$PrismaModel>
+  in?: $Enums.EstadoDePago[] | Prisma.ListEnumEstadoDePagoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.EstadoDePago[] | Prisma.ListEnumEstadoDePagoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumEstadoDePagoFilter<$PrismaModel> | $Enums.EstadoDePago
 }
 
 export type StringNullableFilter<$PrismaModel = never> = {
@@ -201,9 +185,24 @@ export type StringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
-export type BoolNullableFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedBoolNullableFilter<$PrismaModel> | boolean | null
+export type EnumTipoDePagoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoDePago | Prisma.EnumTipoDePagoFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoDePago[] | Prisma.ListEnumTipoDePagoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TipoDePago[] | Prisma.ListEnumTipoDePagoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTipoDePagoWithAggregatesFilter<$PrismaModel> | $Enums.TipoDePago
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel>
+}
+
+export type EnumEstadoDePagoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.EstadoDePago | Prisma.EnumEstadoDePagoFieldRefInput<$PrismaModel>
+  in?: $Enums.EstadoDePago[] | Prisma.ListEnumEstadoDePagoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.EstadoDePago[] | Prisma.ListEnumEstadoDePagoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumEstadoDePagoWithAggregatesFilter<$PrismaModel> | $Enums.EstadoDePago
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumEstadoDePagoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumEstadoDePagoFilter<$PrismaModel>
 }
 
 export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -222,6 +221,24 @@ export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type BoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
+}
+
+export type BoolNullableFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableFilter<$PrismaModel> | boolean | null
 }
 
 export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -396,27 +413,11 @@ export type NestedEnumTipoDePagoFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel> | $Enums.TipoDePago
 }
 
-export type NestedEnumTipoDePagoWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TipoDePago | Prisma.EnumTipoDePagoFieldRefInput<$PrismaModel>
-  in?: $Enums.TipoDePago[] | Prisma.ListEnumTipoDePagoFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TipoDePago[] | Prisma.ListEnumTipoDePagoFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTipoDePagoWithAggregatesFilter<$PrismaModel> | $Enums.TipoDePago
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel>
-}
-
-export type NestedBoolFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
-}
-
-export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedBoolFilter<$PrismaModel>
-  _max?: Prisma.NestedBoolFilter<$PrismaModel>
+export type NestedEnumEstadoDePagoFilter<$PrismaModel = never> = {
+  equals?: $Enums.EstadoDePago | Prisma.EnumEstadoDePagoFieldRefInput<$PrismaModel>
+  in?: $Enums.EstadoDePago[] | Prisma.ListEnumEstadoDePagoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.EstadoDePago[] | Prisma.ListEnumEstadoDePagoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumEstadoDePagoFilter<$PrismaModel> | $Enums.EstadoDePago
 }
 
 export type NestedStringNullableFilter<$PrismaModel = never> = {
@@ -433,9 +434,24 @@ export type NestedStringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
-export type NestedBoolNullableFilter<$PrismaModel = never> = {
-  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
-  not?: Prisma.NestedBoolNullableFilter<$PrismaModel> | boolean | null
+export type NestedEnumTipoDePagoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoDePago | Prisma.EnumTipoDePagoFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoDePago[] | Prisma.ListEnumTipoDePagoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TipoDePago[] | Prisma.ListEnumTipoDePagoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTipoDePagoWithAggregatesFilter<$PrismaModel> | $Enums.TipoDePago
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoDePagoFilter<$PrismaModel>
+}
+
+export type NestedEnumEstadoDePagoWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.EstadoDePago | Prisma.EnumEstadoDePagoFieldRefInput<$PrismaModel>
+  in?: $Enums.EstadoDePago[] | Prisma.ListEnumEstadoDePagoFieldRefInput<$PrismaModel>
+  notIn?: $Enums.EstadoDePago[] | Prisma.ListEnumEstadoDePagoFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumEstadoDePagoWithAggregatesFilter<$PrismaModel> | $Enums.EstadoDePago
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumEstadoDePagoFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumEstadoDePagoFilter<$PrismaModel>
 }
 
 export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -453,6 +469,24 @@ export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type NestedBoolFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
+}
+
+export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedBoolFilter<$PrismaModel>
+  _max?: Prisma.NestedBoolFilter<$PrismaModel>
+}
+
+export type NestedBoolNullableFilter<$PrismaModel = never> = {
+  equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedBoolNullableFilter<$PrismaModel> | boolean | null
 }
 
 export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {

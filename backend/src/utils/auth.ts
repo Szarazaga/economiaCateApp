@@ -4,6 +4,7 @@ import { admin } from 'better-auth/plugins';
 import { createAccessControl } from 'better-auth/plugins/access';
 import { defaultStatements } from 'better-auth/plugins/admin/access';
 import type { PrismaClient } from '../generated/prisma/client.js';
+import { APIError, createAuthMiddleware } from 'better-auth/api';
 
 const statement = {
   ...defaultStatements, // user/session: para los endpoints de gestion del admin plugin
@@ -28,7 +29,7 @@ const vocal = ac.newRole({
   cicloLectivo: ['create', 'read', 'update', 'delete'],
   cuota: ['create', 'read', 'update', 'delete'],
   pago: ['create', 'read', 'update', 'delete'],
-  patrullero: ['create', 'read', 'update'],
+  patrullero: ['create', 'read', 'update', 'delete'],
   grupo: ['create', 'read', 'update', 'delete'],
 });
 
@@ -47,7 +48,21 @@ export const createAuth = (prisma: PrismaClient) =>
     database: prismaAdapter(prisma, { provider: 'postgresql' }),
     emailAndPassword: {
       enabled: true,
-      disableSignUp: true, // nadie se registra solo; los usuarios los crea un admin
+    },
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        // Forbid public sign-up endpoint
+        if (ctx.path === '/sign-up/email') {
+          const secret = process.env.INVITE_INTERNAL_SECRET;
+          const headerSecret = ctx.headers?.get('x-invite-flow');
+
+          if (!secret || headerSecret !== secret){
+            throw new APIError('FORBIDDEN', {
+              message: 'El registro público está deshabilitado. Necesitás un link de invitación.',
+            });
+          }
+        }
+      }),
     },
     plugins: [
       admin({
